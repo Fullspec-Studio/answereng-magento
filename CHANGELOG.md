@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-11-29
+
+No code changes; nothing to run after updating.
+
+### Changed
+- **Packagist listing:** `composer.json` now carries keywords, a homepage,
+  authors and support links, so the Packagist page and search show them.
+
 ## 0.3.0 — 2026-11-27
 
 No schema changes. Run `bin/magento setup:upgrade` after updating so Magento
