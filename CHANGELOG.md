@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 — 2026-12-01
+
+No code changes; nothing to run after updating.
+
+### Changed
+- **PHP 8.5 and Magento 2.4.9:** `composer.json` now allows PHP 8.5, which
+  Magento 2.4.9 supports. CI tests Magento 2.4.9 on PHP 8.3, 8.4 and 8.5.
+
 ## 0.3.1 — 2026-11-29
 
 No code changes; nothing to run after updating.

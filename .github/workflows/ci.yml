@@ -17,6 +17,9 @@ jobs:
           - {magento: '2.4.7', php: '8.3'}
           - {magento: '2.4.8', php: '8.3'}
           - {magento: '2.4.8', php: '8.4'}
+          - {magento: '2.4.9', php: '8.3'}
+          - {magento: '2.4.9', php: '8.4'}
+          - {magento: '2.4.9', php: '8.5'}
           - {magento: locked, php: '8.3'}
           - {magento: locked, php: '8.4'}
     services:
