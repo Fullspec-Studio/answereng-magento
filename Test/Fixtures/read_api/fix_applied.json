@@ -22,5 +22,12 @@
       "Waterproof leather upper with a Vibram sole.",
       "Built on a wide last, sized for wide feet."
     ]
-  }
+  },
+  "verdict": {
+    "state": "too_early",
+    "reason": "awaiting_runs",
+    "overlap": false,
+    "decided_at": null
+  },
+  "measurable": null
 }
