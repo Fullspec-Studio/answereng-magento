@@ -1,7 +1,7 @@
 {
   "fix_id": 118,
   "kind": "copy",
-  "content": "Waterproof, wide-fit leather hiking boot with a Vibram sole, sized for wide feet.",
+  "content": "Wide-fit waterproof hiking boot\n\nWaterproof leather upper with a Vibram sole.\n\nBuilt on a wide last, sized for wide feet.",
   "status": "suggested",
   "priority": "high",
   "reasons": [
@@ -13,5 +13,14 @@
   "prompt_id": 41,
   "applied_at": "2026-10-30T14:22:05+00:00",
   "model": "sonar",
-  "diagnosis_id": 77
+  "diagnosis_id": 77,
+  "product_sku": "BOOT-WIDE-01",
+  "product_present": true,
+  "body": {
+    "heading": "Wide-fit waterproof hiking boot",
+    "paragraphs": [
+      "Waterproof leather upper with a Vibram sole.",
+      "Built on a wide last, sized for wide feet."
+    ]
+  }
 }
