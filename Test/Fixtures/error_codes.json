@@ -22,6 +22,10 @@
       "code": "invalid_key",
       "error": "unknown or inactive key"
     },
+    "invalid_plan": {
+      "code": "invalid_plan",
+      "error": "plan must be 'free' or 'starter'"
+    },
     "invalid_request": {
       "code": "invalid_request",
       "error": "unknown resource"
@@ -39,6 +43,10 @@
       "code": "run_in_progress",
       "error": "an analysis run is in progress for this store"
     },
+    "service_auth_required": {
+      "code": "service_auth_required",
+      "error": "service credential required"
+    },
     "store_limit": {
       "code": "store_limit",
       "error": "plan allows 1 store(s)",
@@ -52,6 +60,10 @@
       "code": "store_pending_deletion",
       "error": "store is scheduled for deletion",
       "purge_after": "2026-10-14T06:00:00+00:00"
+    },
+    "unknown_shop": {
+      "code": "unknown_shop",
+      "error": "unknown shop"
     },
     "unknown_store": {
       "code": "unknown_store",
