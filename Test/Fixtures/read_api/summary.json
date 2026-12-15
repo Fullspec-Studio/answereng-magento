@@ -50,6 +50,9 @@
       "high": 0.49
     }
   },
+  "web_search_engines": [
+    "perplexity:sonar"
+  ],
   "visibility_trend": [
     {
       "run_id": 34,
