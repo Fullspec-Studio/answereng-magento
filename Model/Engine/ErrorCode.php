@@ -22,4 +22,5 @@ enum ErrorCode: string
     case InvalidPlan = 'invalid_plan';
     case ServiceAuthRequired = 'service_auth_required';
     case UnknownShop = 'unknown_shop';
+    case TryAgain = 'try_again';
 }

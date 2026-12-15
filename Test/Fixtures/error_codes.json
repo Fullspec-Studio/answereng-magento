@@ -61,6 +61,10 @@
       "error": "store is scheduled for deletion",
       "purge_after": "2026-10-14T06:00:00+00:00"
     },
+    "try_again": {
+      "code": "try_again",
+      "error": "temporary failure; retry the request"
+    },
     "unknown_shop": {
       "code": "unknown_shop",
       "error": "unknown shop"
