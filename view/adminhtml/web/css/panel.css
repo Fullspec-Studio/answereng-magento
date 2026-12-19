@@ -746,7 +746,7 @@
 /* Bars: per engine and share of voice */
 .answereng-panel .ae-bar-row {
     display: grid;
-    grid-template-columns: 10px minmax(72px, 9em) minmax(40px, 1fr) 3.5em 3em;
+    grid-template-columns: 10px minmax(72px, 13em) minmax(40px, 1fr) 3.5em 3em;
     align-items: center;
     gap: 10px;
     padding: 6px 0;
@@ -766,6 +766,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* Engine names wrap when there's no room for "ChatGPT (with web search)". */
+.answereng-panel .ae-bar-swatch + .ae-bar-name {
+    white-space: normal;
 }
 
 .answereng-panel .ae-bar-row--sov:not(.ae-bar-row--you) .ae-bar-name,
