@@ -51,6 +51,16 @@ jobs:
       - name: Install (composer.lock)
         if: matrix.magento == 'locked'
         run: composer install --no-interaction --no-progress
+      # Composer won't install versions with a security advisory. For these two Magento dependencies,
+      # the fixed versions need PHP 8.2+, so nothing is installable on 8.1. CI only: merchants'
+      # installs don't read this. Remove it if a fix for PHP 8.1 is released, or when 8.1 is dropped.
+      - name: Allow two advisories with no fix for PHP 8.1
+        if: matrix.php == '8.1'
+        run: |
+          composer config --global --json policy.advisories.ignore-id '{
+            "GHSA-322h-373j-vqfm": "laminas-filter: no fixed version for PHP 8.1",
+            "GHSA-6m7g-c5jv-w9g5": "laminas-session: no fixed version for PHP 8.1"
+          }'
       - name: Install (Magento ${{ matrix.magento }} packages)
         if: matrix.magento != 'locked'
         run: |
