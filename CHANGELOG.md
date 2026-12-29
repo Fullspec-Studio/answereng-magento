@@ -1,11 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.3.3 — 2026-12-29
+
+No schema changes. After updating, run `bin/magento cache:flush`, and in
+production mode `bin/magento setup:static-content:deploy`, so the updated
+panel template and styles load.
 
 ### Added
 - **ChatGPT results:** when AnswerEng samples ChatGPT for your store, it shows
   as "ChatGPT (with web search)" with its own color, and a note says how its
   answers are collected.
+
+### Changed
+- **Engine names:** the engine column is wider, and long names wrap on narrow
+  screens instead of being cut off.
 
 ## 0.3.2 — 2026-12-01
 
