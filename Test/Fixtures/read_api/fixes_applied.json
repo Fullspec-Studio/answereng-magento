@@ -1,0 +1,93 @@
+[
+  {
+    "fix_id": 116,
+    "kind": "copy",
+    "content": "Wide-fit waterproof hiking boot\n\nWaterproof leather upper with a Vibram sole.\n\nBuilt on a wide last, sized for wide feet.",
+    "status": "suggested",
+    "priority": "high",
+    "reasons": [
+      "The description doesn't mention wide fit.",
+      "Answers for this question favor products that state their fit."
+    ],
+    "prompt_text": "waterproof hiking boots for wide feet",
+    "engine": "perplexity",
+    "prompt_id": 41,
+    "applied_at": "2026-10-02T09:15:00+00:00",
+    "model": "sonar",
+    "diagnosis_id": 77,
+    "product_sku": "BOOT-WIDE-01",
+    "product_present": true,
+    "body": {
+      "heading": "Wide-fit waterproof hiking boot",
+      "paragraphs": [
+        "Waterproof leather upper with a Vibram sole.",
+        "Built on a wide last, sized for wide feet."
+      ]
+    },
+    "verdict": {
+      "state": "improved",
+      "reason": null,
+      "overlap": true,
+      "decided_at": "2026-10-23T06:00:40+00:00"
+    },
+    "measurable": null
+  },
+  {
+    "fix_id": 115,
+    "kind": "attribute",
+    "content": "weight_g: 95",
+    "status": "suggested",
+    "priority": "medium",
+    "reasons": [
+      "The stove's weight isn't in a structured attribute."
+    ],
+    "prompt_text": "lightest camp stove for backpacking",
+    "engine": "bedrock",
+    "prompt_id": 42,
+    "applied_at": "2026-10-27T11:40:00+00:00",
+    "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "diagnosis_id": 78,
+    "product_sku": "STOVE-UL-02",
+    "product_present": false,
+    "body": {
+      "name": "weight_g",
+      "value": "95"
+    },
+    "verdict": {
+      "state": "too_early",
+      "reason": "awaiting_runs",
+      "overlap": false,
+      "decided_at": null
+    },
+    "measurable": null
+  },
+  {
+    "fix_id": 114,
+    "kind": "attribute",
+    "content": "weight_g: 95",
+    "status": "suggested",
+    "priority": "medium",
+    "reasons": [
+      "The stove's weight isn't in a structured attribute."
+    ],
+    "prompt_text": "lightest camp stove for backpacking",
+    "engine": "bedrock",
+    "prompt_id": 42,
+    "applied_at": "2026-10-20T08:05:00+00:00",
+    "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "diagnosis_id": 78,
+    "product_sku": "STOVE-UL-02",
+    "product_present": false,
+    "body": {
+      "name": "weight_g",
+      "value": "95"
+    },
+    "verdict": {
+      "state": "not_measurable",
+      "reason": "no_baseline",
+      "overlap": false,
+      "decided_at": "2026-10-27T06:00:31+00:00"
+    },
+    "measurable": null
+  }
+]

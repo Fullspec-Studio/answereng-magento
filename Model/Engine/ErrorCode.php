@@ -19,4 +19,8 @@ enum ErrorCode: string
     case InvalidRequest = 'invalid_request';
     case Throttled = 'throttled';
     case QuotaExceeded = 'quota_exceeded';
+    case InvalidPlan = 'invalid_plan';
+    case ServiceAuthRequired = 'service_auth_required';
+    case UnknownShop = 'unknown_shop';
+    case TryAgain = 'try_again';
 }

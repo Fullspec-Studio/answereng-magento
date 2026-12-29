@@ -2,7 +2,7 @@
   {
     "fix_id": 118,
     "kind": "copy",
-    "content": "Waterproof, wide-fit leather hiking boot with a Vibram sole, sized for wide feet.",
+    "content": "Wide-fit waterproof hiking boot\n\nWaterproof leather upper with a Vibram sole.\n\nBuilt on a wide last, sized for wide feet.",
     "status": "suggested",
     "priority": "high",
     "reasons": [
@@ -14,7 +14,21 @@
     "prompt_id": 41,
     "applied_at": null,
     "model": "sonar",
-    "diagnosis_id": 77
+    "diagnosis_id": 77,
+    "product_sku": "BOOT-WIDE-01",
+    "product_present": true,
+    "body": {
+      "heading": "Wide-fit waterproof hiking boot",
+      "paragraphs": [
+        "Waterproof leather upper with a Vibram sole.",
+        "Built on a wide last, sized for wide feet."
+      ]
+    },
+    "verdict": null,
+    "measurable": {
+      "state": "ready",
+      "ready_at": null
+    }
   },
   {
     "fix_id": 117,
@@ -30,6 +44,17 @@
     "prompt_id": 42,
     "applied_at": null,
     "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
-    "diagnosis_id": 78
+    "diagnosis_id": 78,
+    "product_sku": "STOVE-UL-02",
+    "product_present": false,
+    "body": {
+      "name": "weight_g",
+      "value": "95"
+    },
+    "verdict": null,
+    "measurable": {
+      "state": "measuring",
+      "ready_at": "2026-10-31T18:00:00+00:00"
+    }
   }
 ]
