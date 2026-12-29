@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **ChatGPT results:** when AnswerEng samples ChatGPT for your store, it shows
+  as "ChatGPT (with web search)" with its own color, and a note says how its
+  answers are collected.
+
 ## 0.3.2 — 2026-12-01
 
 No code changes; nothing to run after updating.

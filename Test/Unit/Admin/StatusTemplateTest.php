@@ -34,7 +34,13 @@ final class StatusTemplateTest extends TestCase
             'waterproof hiking boots', 'perplexity', $appliedAt);
     }
 
-    private static function summary(string $state = SummaryView::FRESH): SummaryView
+    private const CHATGPT_NOTE = 'ChatGPT answers come from OpenAI’s API with web search turned on, '
+        . 'which can differ from what a person sees on chatgpt.com.';
+
+    /**
+     * @param array<string,array{rate:float,low:float,high:float}> $engines added to the Perplexity row
+     */
+    private static function summary(string $state = SummaryView::FRESH, array $engines = []): SummaryView
     {
         return new SummaryView(
             $state,
@@ -49,7 +55,7 @@ final class StatusTemplateTest extends TestCase
                 ['started_at' => '2026-09-14T06:00:08+00:00', 'rate' => 0.34, 'low' => 0.29, 'high' => 0.39],
                 ['started_at' => '2026-09-28T06:00:12+00:00', 'rate' => 0.42, 'low' => 0.37, 'high' => 0.47],
             ],
-            ['perplexity:sonar' => ['rate' => 0.47, 'low' => 0.37, 'high' => 0.57]],
+            ['perplexity:sonar' => ['rate' => 0.47, 'low' => 0.37, 'high' => 0.57]] + $engines,
             [
                 '__store__' => ['rate' => 0.42, 'low' => 0.37, 'high' => 0.47],
                 'Merrell' => ['rate' => 0.44, 'low' => 0.39, 'high' => 0.49],
@@ -280,6 +286,21 @@ final class StatusTemplateTest extends TestCase
         self::assertStringContainsString('Y-axis starts at zero · 2 completed runs.', $html);
         self::assertStringContainsString('Open full results in AnswerEng', $html);
         self::assertStringContainsString('/admin/config#answereng_brand-head', $html);
+    }
+
+    public function testChatGptIsLabeledAndSaysHowItsAnswersAreCollected(): void
+    {
+        $fix = new FixView(118, 'copy', 'Draft text', 'high', ['Reason.'], 'waterproof boots', 'openai', null, 'gpt-6-luna');
+        $summary = self::summary(engines: ['openai:gpt-6-luna' => ['rate' => 0.3, 'low' => 0.2, 'high' => 0.4]]);
+        $html = $this->render(self::panel(['results' => new ResultsView($summary, [$fix], [], false)]));
+        self::assertStringContainsString('<span class="ae-bar-name">ChatGPT (with web search)</span>', $html);
+        self::assertStringContainsString('<span class="ae-fix-engine">Seen in ChatGPT (with web search)</span>', $html);
+        self::assertStringContainsString(self::CHATGPT_NOTE, $html);
+    }
+
+    public function testTheChatGptNoteIsLeftOutWhenChatGptWasNotSampled(): void
+    {
+        self::assertStringNotContainsString('ChatGPT', $this->render(self::panel()));
     }
 }
 

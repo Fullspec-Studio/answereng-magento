@@ -25,6 +25,9 @@ class PanelLabels
         'perplexity' => ['Perplexity Sonar', '#1D4ED8'],
     ];
 
+    /** Any model asked through OpenAI's API, which the engine always calls with web search on. */
+    private const CHATGPT = ['ChatGPT (with web search)', '#9D174D'];
+
     /** Color for an engine nobody named yet (WooCommerce fallback). */
     private const OTHER_ENGINE = '#B0367A';
 
@@ -40,6 +43,10 @@ class PanelLabels
     public static function engine(string $key): array
     {
         $normalized = strtolower(trim($key));
+        if (self::isChatGpt($normalized)) {
+            [$label, $color] = self::CHATGPT;
+            return ['label' => $label, 'color' => $color];
+        }
         foreach (self::ENGINES as $needle => [$label, $color]) {
             if (str_contains($normalized, $needle)) {
                 return ['label' => $label, 'color' => $color];
@@ -49,6 +56,19 @@ class PanelLabels
             return ['label' => 'Amazon Bedrock', 'color' => self::OTHER_ENGINE];
         }
         return ['label' => $key, 'color' => self::OTHER_ENGINE];
+    }
+
+    /**
+     * Whether a raw engine id is ChatGPT: provider `openai`, with or without a model.
+     *
+     * OpenAI's open-weights models on Bedrock ("bedrock:openai.…") are not.
+     *
+     * @param string $key
+     * @return bool
+     */
+    public static function isChatGpt(string $key): bool
+    {
+        return explode(':', strtolower(trim($key)), 2)[0] === 'openai';
     }
 
     /** Plain names for the engine's fix kinds. */

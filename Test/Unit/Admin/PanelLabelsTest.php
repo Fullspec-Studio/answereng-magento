@@ -79,6 +79,16 @@ final class PanelLabelsTest extends TestCase
         self::assertSame('Llama', PanelLabels::engine('bedrock:meta.llama3-1-70b-instruct-v1:0')['label']);
         self::assertSame('Mistral', PanelLabels::engine('bedrock:mistral.mistral-large-2402-v1:0')['label']);
         self::assertSame('Amazon Bedrock', PanelLabels::engine('bedrock')['label']);
+        self::assertSame(
+            ['label' => 'ChatGPT (with web search)', 'color' => '#9D174D'],
+            PanelLabels::engine('openai:gpt-6-luna')
+        );
+        self::assertSame('ChatGPT (with web search)', PanelLabels::engine('openai')['label']);
+        self::assertSame(
+            'bedrock:openai.gpt-oss-120b-1:0',
+            PanelLabels::engine('bedrock:openai.gpt-oss-120b-1:0')['label'],
+            'an open-weights OpenAI model on Bedrock is not ChatGPT'
+        );
         self::assertSame(['label' => 'gemini:2.5', 'color' => '#B0367A'], PanelLabels::engine('gemini:2.5'));
     }
 

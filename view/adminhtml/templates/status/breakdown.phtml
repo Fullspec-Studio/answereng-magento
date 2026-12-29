@@ -54,6 +54,12 @@ if (isset($sov['__store__'])) {
             <p class="ae-footnote"><?= $escaper->escapeHtml(__(
                 '± is the 95% interval half-width — narrower means more certain.'
             )) ?></p>
+            <?php if (array_filter(array_keys($summary->engineBreakdown), PanelLabels::isChatGpt(...))): ?>
+                <p class="ae-footnote"><?= $escaper->escapeHtml(__(
+                    'ChatGPT answers come from OpenAI’s API with web search turned on, which can differ from '
+                    . 'what a person sees on chatgpt.com.'
+                )) ?></p>
+            <?php endif; ?>
         <?php endif; ?>
         </div>
     </details>
